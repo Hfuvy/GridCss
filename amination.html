@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animations de Texte CSS</title>
+    <style>
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #f9f9f9;
+        }
+        section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* 1. Animation machine à écrire */
+        .typing-demo {
+            width: 22ch;
+            animation: typing 2s steps(22), blink .5s step-end infinite alternate;
+            white-space: nowrap;
+            overflow: hidden;
+            border-right: 3px solid;
+            font-family: monospace;
+            font-size: 2em;
+        }
+        @keyframes typing {
+            from { width: 0 }
+        }
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+
+        /* 2. Dégradé animé */
+        .gradient-text {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #ff8a00, #e52e71, #1da1f2);
+            background-size: 200% auto;
+            color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            animation: gradient-shift 3s linear infinite;
+        }
+        @keyframes gradient-shift {
+            0% { background-position: 0% center }
+            100% { background-position: 200% center }
+        }
+
+        /* 3. Texte rebondissant */
+        .bouncing-text {
+            display: inline-block;
+            animation: bounce 2s infinite;
+            transform-origin: bottom;
+            font-size: 2.5rem;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1, 1); }
+            30% { transform: translateY(-30px) scale(1.1, 0.9); }
+            50% { transform: translateY(0) scale(0.9, 1.1); }
+            70% { transform: translateY(-15px) scale(1.05, 0.95); }
+        }
+
+        /* 4. Effet de vague */
+        .wave-text {
+            font-size: 2.5rem;
+            display: inline-block;
+        }
+        .wave-text span {
+            display: inline-block;
+            animation: wave 2s infinite;
+        }
+        .wave-text span:nth-child(1) { animation-delay: 0.0s; }
+        .wave-text span:nth-child(2) { animation-delay: 0.1s; }
+        .wave-text span:nth-child(3) { animation-delay: 0.2s; }
+        .wave-text span:nth-child(4) { animation-delay: 0.3s; }
+        .wave-text span:nth-child(5) { animation-delay: 0.4s; }
+        .wave-text span:nth-child(6) { animation-delay: 0.5s; }
+        @keyframes wave {
+            0%, 60%, 100% { transform: translateY(0) }
+            30% { transform: translateY(-20px) }
+        }
+
+        /* 5. Texte flottant */
+        .floating-text {
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) }
+            50% { transform: translateY(-20px) }
+        }
+
+        /* 6. Machine à écrire améliorée */
+        .modern-typewriter {
+            font-family: monospace;
+            overflow: hidden;
+            position: relative;
+            width: max-content;
+            font-size: 2em;
+        }
+        .modern-typewriter::after {
+            content: "|";
+            position: absolute;
+            right: 0;
+            animation: modern-blink 1s infinite;
+            color: #333;
+        }
+        .modern-typewriter-text {
+            display: inline-block;
+            overflow: hidden;
+            animation: modern-typing 3s steps(30) forwards;
+            width: 0;
+        }
+        @keyframes modern-typing {
+            to { width: 100% }
+        }
+        @keyframes modern-blink {
+            from, to { opacity: 0 }
+            50% { opacity: 1 }
+        }
+
+        /* Accessibilité */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Animations de Texte CSS</h1>
+
+    <section>
+        <h2>1. Machine à écrire classique</h2>
+        <div class="typing-demo">Bonjour, texte animé !</div>
+    </section>
+
+    <section>
+        <h2>2. Dégradé de couleur animé</h2>
+        <div class="gradient-text">Dégradé animé</div>
+    </section>
+
+    <section>
+        <h2>3. Texte rebondissant</h2>
+        <div class="bouncing-text">Rebondissez !</div>
+    </section>
+
+    <section>
+        <h2>4. Effet de vague</h2>
+        <div class="wave-text">
+            <span>B</span>
+            <span>o</span>
+            <span>n</span>
+            <span>j</span>
+            <span>o</span>
+            <span>u</span>
+            <span>r</span>
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Texte flottant</h2>
+        <div class="floating-text">Je flotte doucement...</div>
+    </section>
+
+    <section>
+        <h2>6. Machine à écrire moderne</h2>
+        <div class="modern-typewriter">
+            <span class="modern-typewriter-text">Animation texte moderne</span>
+        </div>
+    </section>
+
+    <footer style="margin-top: 50px; text-align: center; color: #666;">
+
+    </footer>
+</body>
+</html>

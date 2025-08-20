@@ -1,0 +1,93 @@
+body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  text-decoration: none;
+  outline: none;
+  border: none;
+}
+
+.container {
+  background: linear-gradient(45deg, rgb(140, 117, 162), rgb(2, 30, 2));
+  padding: 15px 9%;
+  padding-bottom: 100px;
+}
+.container .heading {
+  text-align: center;
+  padding-bottom: 15px;
+  color: white;
+  text-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2);
+  font-size: 2.3rem;
+  font-weight: 600;
+}
+.container .box-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+.container .box-container .box {
+  background: white;
+  padding: 30px 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.container .box-container .box img {
+  width: 100%;
+  height: 70%;
+  object-fit: cover;
+}
+.container .box-container .box h2 {
+  font-size: 1.5rem;
+  color: #333;
+  margin: 15px 0;
+}
+.container .box-container .box p {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 15px;
+}
+.container .box-container .box .btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+.container .box-container .box .btn:hover {
+  background: #0056b3;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+.container .box-container .box:hover {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .container .box-container {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  .heading h1 {
+    font-size: 1.8rem;
+    justify-content: center;
+  }
+  .container .box-container .box {
+    padding: 20px 15px;
+  }
+  .container .box-container .box h2 {
+    font-size: 1.3rem;
+  }
+  .container .box-container .box p {
+    font-size: 0.9rem;
+  }
+  .container .box-container .box .btn {
+    padding-bottom: 8px;
+    font-size: 0.9rem;
+    
+  }
+}
+
